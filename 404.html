@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="/favicon.png"><link rel="apple-touch-icon" href="/img/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+<title>Bisu</title><meta name="robots" content="noindex">
+</head><body>
+<div class="wrap">
+<header><a class="logo" href="/">Bisu</a></header>
+<div class="join" id="join" hidden>
+<div class="card">
+<img class="pet" src="/img/icon.png" alt="">
+<h1 style="font-size:28px;margin:0" id="jt"></h1>
+<p style="margin:0;color:var(--ink2)" data-t="joinSub"></p>
+<div><div style="font-size:13px;color:var(--ink2);font-weight:700" data-t="code"></div><div class="code" id="code"></div></div>
+<a class="btn" id="open" style="justify-content:center" data-t="open"></a>
+<a class="btn sec" id="install" style="justify-content:center" data-t="install"></a>
+<button class="btn sec" id="copy" style="justify-content:center" data-t="copy"></button>
+<p class="note" id="hint" data-t="manual"></p>
+</div></div>
+<div class="join" id="nf" hidden><div class="card"><h1 style="font-size:26px;margin:0" data-t="nf"></h1><a class="btn" href="/" data-t="home" style="justify-content:center"></a></div></div>
+</div>
+<script src="/i18n.js"></script>
+<script>
+var L=bisuLang(),T=BISU_T[L];document.documentElement.lang=L==='ptbr'?'pt-BR':L;
+document.querySelectorAll('[data-t]').forEach(function(e){var v=T[e.getAttribute('data-t')];if(v)e.textContent=v;});
+var m=location.pathname.match(/^\/join\/([A-Za-z0-9]{4})-?([A-Za-z0-9]{4})\/?$/);
+if(!m){document.getElementById('nf').hidden=false;}else{
+var code=(m[1]+'-'+m[2]).toUpperCase();
+var name=(new URLSearchParams(location.search).get('n')||'').slice(0,20);
+document.getElementById('join').hidden=false;
+document.getElementById('code').textContent=code;
+document.getElementById('jt').textContent=name?T.joinT.replace('{name}',name):T.joinT0;
+document.title='Bisu · '+(name?T.joinT.replace('{name}',name):T.joinT0);
+var play=PLAY+'&referrer='+encodeURIComponent('join='+code);
+var android=/android/i.test(navigator.userAgent), ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
+var intent='intent://join/'+code+'#Intent;scheme=ensemble;package=ee.bisuapp.app;S.browser_fallback_url='+encodeURIComponent(play)+';end';
+var open=document.getElementById('open'),inst=document.getElementById('install');
+open.href=android?intent:'ensemble://join/'+code; inst.href=play;
+if(ios){open.style.display='none';inst.style.display='none';document.getElementById('hint').textContent=T.iphone;}
+document.getElementById('copy').onclick=function(){var b=this;(navigator.clipboard?navigator.clipboard.writeText(code):Promise.reject()).then(function(){b.textContent=T.copied;}).catch(function(){prompt('',code);});};
+if(android){setTimeout(function(){location.href=intent;},400);}
+}
+</script>
+</body></html>

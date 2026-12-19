@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="/favicon.png"><link rel="apple-touch-icon" href="/img/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+<title>Bisu: learn your partner's language together</title>
+<meta name="description" content="Bisu is a language app for couples: learn your partner's language while they learn yours. Lessons, games for two, a chat that teaches and a shared pet. 9 languages.">
+<meta property="og:title" content="Bisu: learn your partner's language together"><meta property="og:description" content="Lessons, games for two, a chat that teaches and a shared pet. 9 languages.">
+<meta property="og:image" content="https://bisuapp.app/img/en-1.jpg"><meta property="og:url" content="https://bisuapp.app/">
+</head><body>
+<div class="wrap">
+<header><a class="logo" href="/">Bisu</a>
+<select id="lang" aria-label="Language">
+<option value="et">Eesti</option><option value="fr">Français</option><option value="en">English</option><option value="de">Deutsch</option><option value="es">Español</option><option value="it">Italiano</option><option value="fi">Suomi</option><option value="pt">Português (PT)</option><option value="ptbr">Português (BR)</option>
+</select></header>
+<section class="hero"><div>
+<h1 data-t="h1">Learn your partner's language</h1>
+<p class="sub" data-t="sub">while they learn yours</p>
+<a class="btn" id="play" href="https://play.google.com/store/apps/details?id=ee.bisuapp.app"><span>▶</span><span data-t="cta">Get it on Google Play</span></a>
+<p class="note" data-t="ios">iPhone version coming soon</p>
+</div>
+<div class="shots"><img id="s1" src="/img/en-1.jpg" alt=""><img id="s2" src="/img/en-2.jpg" alt=""><img id="s3" src="/img/en-3.jpg" alt=""></div>
+</section>
+<section class="feat">
+<div class="card"><h3 data-t="f1t"></h3><p data-t="f1"></p></div>
+<div class="card"><h3 data-t="f2t"></h3><p data-t="f2"></p></div>
+<div class="card"><h3 data-t="f3t"></h3><p data-t="f3"></p></div>
+<div class="card"><h3 data-t="f4t"></h3><p data-t="f4"></p></div>
+</section>
+<div class="band"><p data-t="langs"></p><p data-t="free"></p></div>
+<footer><span>© 2026 Bisu</span><a href="https://mmlgaming-prog.github.io/bisu-privacy/" data-t="privacy">Privacy</a><a href="https://mmlgaming-prog.github.io/bisu-privacy/delete.html" data-t="del">Delete account</a><a href="mailto:support@bisuapp.app"><span data-t="contact">Contact</span>: support@bisuapp.app</a></footer>
+</div>
+<script src="/i18n.js"></script>
+<script>
+function apply(l){var T=BISU_T[l];document.documentElement.lang=l==='ptbr'?'pt-BR':l;
+document.querySelectorAll('[data-t]').forEach(function(e){var v=T[e.getAttribute('data-t')];if(v)e.textContent=v;});
+['s1','s2','s3'].forEach(function(id,i){document.getElementById(id).src='/img/'+l+'-'+(i+1)+'.jpg';});
+document.title='Bisu: '+T.h1;document.getElementById('lang').value=l;}
+var L=bisuLang();apply(L);document.getElementById('lang').onchange=function(e){apply(e.target.value);};
+</script>
+</body></html>
