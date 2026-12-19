@@ -4,7 +4,7 @@ body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:var(--bg);c
 a{color:var(--accent)}
 .wrap{max-width:1040px;margin:0 auto;padding:0 22px}
 header{display:flex;align-items:center;justify-content:space-between;padding:20px 0}
-.logo{font-family:'Baloo 2',cursive;font-weight:800;font-size:34px;color:var(--accent);text-decoration:none;letter-spacing:-.5px}
+.logo{font-family:'Baloo 2','Arial Rounded MT Bold',system-ui,sans-serif;font-weight:800;font-size:34px;color:var(--accent);text-decoration:none;letter-spacing:-.5px}
 select{font:inherit;font-size:14px;padding:6px 10px;border-radius:10px;border:1.5px solid var(--line);background:#fff;color:var(--ink)}
 .hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding:30px 0 50px}
 h1{font-size:clamp(34px,5.4vw,56px);line-height:1.08;margin:0 0 10px;letter-spacing:-1px}
@@ -25,6 +25,6 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;font-size:14px;color
 .join{max-width:480px;margin:30px auto 60px;text-align:center}
 .join .card{padding:26px;display:flex;flex-direction:column;gap:14px;align-items:stretch}
 .code{font-size:36px;font-weight:800;letter-spacing:4px}
-.pet{width:120px;margin:0 auto}
+.pet{width:110px;margin:0 auto;border-radius:26px}
 @media (max-width:820px){.hero{grid-template-columns:1fr}.feat{grid-template-columns:1fr 1fr}.shots img:nth-child(3){display:none}}
 @media (max-width:520px){.feat{grid-template-columns:1fr}}
